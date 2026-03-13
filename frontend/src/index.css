@@ -1,0 +1,171 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Global Reset ─────────────────────── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: #020617;
+  color: #e2e8f0;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+#root {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ── Scrollbar ─────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.5);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(99, 102, 241, 0.4);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(99, 102, 241, 0.6);
+}
+
+/* ── Glassmorphism Utilities ─────────────────────── */
+@layer components {
+  .glass-card {
+    @apply bg-white/[0.03] backdrop-blur-xl border border-white/[0.06] rounded-2xl;
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.03),
+      0 4px 24px rgba(0, 0, 0, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  }
+
+  .glass-card-hover {
+    @apply glass-card transition-all duration-300;
+  }
+  .glass-card-hover:hover {
+    @apply bg-white/[0.06] border-white/[0.1];
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.06),
+      0 8px 32px rgba(0, 0, 0, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    transform: translateY(-1px);
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 bg-surface-900/70 border border-white/[0.08] rounded-xl
+           text-surface-100 placeholder:text-surface-500
+           focus:outline-none focus:border-brand-500/50 focus:ring-2 focus:ring-brand-500/20
+           transition-all duration-200;
+  }
+
+  .btn-primary {
+    @apply px-6 py-3 bg-gradient-to-r from-brand-600 to-brand-500
+           text-white font-semibold rounded-xl
+           hover:from-brand-500 hover:to-brand-400
+           active:scale-[0.98]
+           transition-all duration-200
+           shadow-lg shadow-brand-500/25
+           disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100;
+  }
+
+  .btn-secondary {
+    @apply px-5 py-2.5 bg-white/[0.05] border border-white/[0.08]
+           text-surface-200 font-medium rounded-xl
+           hover:bg-white/[0.08] hover:border-white/[0.12]
+           active:scale-[0.98]
+           transition-all duration-200;
+  }
+
+  .btn-danger {
+    @apply px-5 py-2.5 bg-red-500/10 border border-red-500/20
+           text-red-400 font-medium rounded-xl
+           hover:bg-red-500/20 hover:border-red-500/30
+           transition-all duration-200;
+  }
+
+  .status-badge {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium;
+  }
+
+  .status-badge-success {
+    @apply status-badge bg-emerald-500/10 text-emerald-400 border border-emerald-500/20;
+  }
+
+  .status-badge-error {
+    @apply status-badge bg-red-500/10 text-red-400 border border-red-500/20;
+  }
+
+  .status-badge-warning {
+    @apply status-badge bg-amber-500/10 text-amber-400 border border-amber-500/20;
+  }
+
+  .status-badge-info {
+    @apply status-badge bg-brand-500/10 text-brand-400 border border-brand-500/20;
+  }
+
+  .section-title {
+    @apply text-lg font-semibold text-surface-100 flex items-center gap-2;
+  }
+
+  .loading-shimmer {
+    @apply animate-shimmer bg-gradient-to-r from-surface-800 via-surface-700 to-surface-800;
+    background-size: 200% 100%;
+  }
+}
+
+/* ── Toast animations ─────────────────────── */
+@keyframes toastIn {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+@keyframes toastOut {
+  from { transform: translateX(0); opacity: 1; }
+  to { transform: translateX(100%); opacity: 0; }
+}
+.toast-enter { animation: toastIn 0.3s ease-out; }
+.toast-exit { animation: toastOut 0.3s ease-in forwards; }
+
+/* ── Markdown output styles ─────────────────────── */
+.markdown-output h1 { @apply text-2xl font-bold text-surface-50 mt-6 mb-3; }
+.markdown-output h2 { @apply text-xl font-semibold text-surface-100 mt-5 mb-2; }
+.markdown-output h3 { @apply text-lg font-semibold text-surface-200 mt-4 mb-2; }
+.markdown-output p { @apply text-surface-300 leading-relaxed mb-3; }
+.markdown-output ul { @apply list-disc list-inside ml-4 mb-3 space-y-1 text-surface-300; }
+.markdown-output ol { @apply list-decimal list-inside ml-4 mb-3 space-y-1 text-surface-300; }
+.markdown-output li { @apply text-surface-300; }
+.markdown-output code { @apply text-brand-400 bg-brand-500/10 px-1.5 py-0.5 rounded text-sm font-mono; }
+.markdown-output pre {
+  @apply bg-surface-900 border border-white/[0.06] rounded-xl p-4 mb-4 overflow-x-auto;
+}
+.markdown-output pre code {
+  @apply bg-transparent p-0 text-surface-200;
+}
+.markdown-output table {
+  @apply w-full border-collapse mb-4 text-sm;
+}
+.markdown-output th {
+  @apply bg-surface-800 text-surface-200 font-semibold text-left px-4 py-2.5 border border-white/[0.06];
+}
+.markdown-output td {
+  @apply text-surface-300 px-4 py-2 border border-white/[0.06];
+}
+.markdown-output blockquote {
+  @apply border-l-4 border-brand-500/50 pl-4 italic text-surface-400 my-3;
+}
+.markdown-output strong { @apply text-surface-100 font-semibold; }
+.markdown-output hr { @apply border-white/[0.06] my-6; }
